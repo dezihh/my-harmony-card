@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
+  "timezone": "Europe/Berlin",
+  "dependencyDashboardOnly": true,
+  "automerge": false,
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Group npm non-major updates into a single PR when triggered manually",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "npm non-major dependencies"
+    },
+    {
+      "description": "Major updates are grouped separately and need manual review",
+      "matchUpdateTypes": ["major"],
+      "groupName": "major dependencies"
+    }
+  ]
+}
